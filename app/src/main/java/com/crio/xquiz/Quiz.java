@@ -8,6 +8,36 @@ public class Quiz{
     private int finalScore;
 
     // TODO: Implement Quiz class constructor : public Quiz(String quizName);
+    public Quiz(String quizName){
+        if (quizName==null || quizName.isEmpty()){
+            System.out.println("Quiz Name cannot be null or empty!");
+        }
+        else
+        {
+            this.quizName=quizName;
+            questions=new ArrayList<>();
+            finalScore=0;
+            
+
+        }
+    }
+    public String getQuizName(){
+        return quizName;
+    }
+    public List<Question> getQuestions(){
+        return questions;
+    }
+
+    public int getFinalScore(){
+        return finalScore;
+    }
+    public void addQuestion(Question question){
+        if (question == null) {
+            System.out.println("Question cannot be null!");
+        } else{
+            questions.add(question);
+        }
+    }
         // Validate: If quizName is null or empty, 
                 // print “Quiz Name cannot be null or empty!”
                 // Note: The statement to be printed should be exactly same.
@@ -50,6 +80,9 @@ public class Quiz{
     
     public void revealAnswerKey(){
         // TODO: add loop for printing all the questions along with answers in the questions list.
+     
+        for (int i = 0 ; i < questions.size() ; i++)
+        
         {
             System.out.println("Question no. " + (i+1) + " : " + questions.get(i).getQuestionText() +
                     "\nAnswer no. " + (i+1) + " : " + questions.get(i).getAnswer());
